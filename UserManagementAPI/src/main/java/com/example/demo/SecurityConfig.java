@@ -57,29 +57,40 @@ public class SecurityConfig {
 
         CorsConfiguration configuration = new CorsConfiguration();
 
-        configuration.setAllowedOrigins(List.of("http://localhost:5173"));
-
-        configuration.setAllowedMethods(
-            List.of("GET", "POST", "PUT", "DELETE", "OPTIONS")
+        // React frontend URL
+        configuration.setAllowedOrigins(
+            List.of("http://localhost:5173")
         );
 
-        configuration.setAllowedOrigins(
-        	    List.of("http://localhost:5173")
-        	);
+        // Allowed HTTP methods
+        configuration.setAllowedMethods(
+            List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
+        );
+
+        // IMPORTANT: Allow request headers
+        configuration.setAllowedHeaders(
+            List.of("Authorization", "Content-Type", "Accept")
+        );
+
+        // Allow credentials
         configuration.setAllowCredentials(true);
+
+        // Expose response headers
+        configuration.setExposedHeaders(
+            List.of("Authorization")
+        );
 
         UrlBasedCorsConfigurationSource source =
             new UrlBasedCorsConfigurationSource();
-
 
         source.registerCorsConfiguration("/**", configuration);
 
         System.out.println("========== CORS CONFIGURATION LOADED ==========");
         System.out.println("Allowed Origins: " + configuration.getAllowedOrigins());
+        System.out.println("Allowed Headers: " + configuration.getAllowedHeaders());
 
         return source;
     }
-
     @Bean
     public FilterRegistrationBean<JWTAuthenticationFilter> jwtFilterRegistration(
             JWTAuthenticationFilter filter) {
