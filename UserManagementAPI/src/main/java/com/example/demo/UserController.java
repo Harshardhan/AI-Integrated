@@ -23,24 +23,14 @@ public class UserController {
 
 	private final UserService userService;
 
+	
+	
 	private static final Logger logger = LoggerFactory.getLogger(UserController.class);
 
 	public UserController(UserService userService) {
 		this.userService = userService;
 	}
 
-	@PostMapping("/verify-otp")
-	public ResponseEntity<String> verifyOTP(
-	        @RequestBody OTPVerification request) {
-
-	    logger.info("Received OTP verification request for email: {}",
-	            request.getEmail());
-
-	    ResponseEntity<String> response = otpClient.verifyOTP(request);
-
-	    return ResponseEntity.status(response.getStatusCode())
-	            .body(response.getBody());
-	}
 	@PostMapping()
 	public ResponseEntity<UserResponseDTO> createUser(@RequestBody @Valid UserRequestDTO userRequestDTO) {
 		logger.info("Received request to create user: {}", userRequestDTO.getUsername());
