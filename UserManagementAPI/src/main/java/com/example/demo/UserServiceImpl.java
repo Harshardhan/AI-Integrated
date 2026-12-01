@@ -123,8 +123,19 @@ public class UserServiceImpl implements UserService {
 		// PUBLISH EVENT
 		// =========================
 
-		userEventPublisher.publishUserCreatedEvent(savedUser);
+		try {
+		    userEventPublisher.publishUserCreatedEvent(savedUser);
 
+		    logger.info("USER_REGISTERED event submitted for user ID: {}",
+		            savedUser.getUserId());
+
+		} catch (Exception e) {
+
+		    logger.error("Failed to publish USER_REGISTERED event: {}",
+		            e.getMessage());
+
+		    // Do not fail user registration because Kafka is unavailable.
+		}
 		logger.info("USER_REGISTERED event published for user ID: {}", savedUser.getUserId());
 
 		// =========================
