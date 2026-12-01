@@ -110,4 +110,13 @@ public class UserController {
 
 	    return ResponseEntity.ok(users);
 	}	
+	
+	@PostMapping("/verify-otp")
+	public ResponseEntity<String> verifyOTP(
+	        @RequestBody OTPVerification request) {
+
+	    String result = userService.verifyOTP(request);
+
+	    return ResponseEntity.ok(result);
+	}
 }

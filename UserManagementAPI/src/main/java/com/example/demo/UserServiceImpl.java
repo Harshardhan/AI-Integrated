@@ -11,6 +11,7 @@ import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -302,4 +303,21 @@ public class UserServiceImpl implements UserService {
 		logger.info("Activated user with email: {}", emailId);
 	}
 
+	@Override
+	public String verifyOTP(OTPVerification request) {
+
+		// Call OTP Service through Feign Client
+		ResponseEntity<String> response = otpClient.verifyOTP(request);
+
+		// Check whether OTP verification was successful
+		if (response.getStatusCode().is2xxSuccessful()) {
+
+			// Reuse your existing activation method
+			activateUser(request.getEmail());
+
+			return response.getBody();
+		}
+
+		throw new RuntimeException("OTP verification failed");
+	}
 }
